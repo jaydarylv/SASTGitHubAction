@@ -1,0 +1,16 @@
+name: "HCL AppScan SCA Only Scan"
+on:
+  workflow_dispatch
+jobs:
+  run_sca_scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Run AppScan SAST scan
+        uses: HCL-TECH-SOFTWARE/appscan-sast-action@v1.0.8
+        with:
+          asoc_key: ${{secrets.ASOC_KEY}}
+          asoc_secret: ${{secrets.ASOC_SECRET}}
+          application_id: b36e4ab8-be54-4ef4-af8d-fecd97856b9a
+          open_source_only: true
